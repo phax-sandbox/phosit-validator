@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bindings version="3.0"
+          xmlns="https://jakarta.ee/xml/ns/jaxb"
+          xmlns:xjc="http://java.sun.com/xml/ns/jaxb/xjc"
+          xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <globalBindings typesafeEnumMemberName="generateError">
+    <xjc:javaType name="java.time.LocalDate" xmlType="xsd:date" adapter="com.helger.jaxb.adapter.AdapterLocalDate" />
+    <xjc:javaType name="java.lang.String" xmlType="xsd:string" adapter="com.helger.phosit.validator.scenario.AdapterStringTrim" />
+  </globalBindings>
+  <bindings schemaLocation="../resources/schemas/scenarios-v2.xsd">
+    <schemaBindings>
+      <package name="com.helger.phosit.validator.scenario.v2" />
+    </schemaBindings>
+  </bindings>
+  <bindings schemaLocation="../resources/schemas/scenarios-v3.xsd">
+    <schemaBindings>
+      <package name="com.helger.phosit.validator.scenario.v3" />
+    </schemaBindings>
+  </bindings>
+</bindings>

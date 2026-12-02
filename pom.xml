@@ -67,6 +67,8 @@
 
   <modules>
     <module>phosit-validator-xvrl</module>
+    <module>phosit-validator-testdata</module>
+    <module>phosit-validator-scenario</module>
   </modules>
 
   <dependencyManagement>
@@ -126,6 +128,16 @@
       <dependency>
         <groupId>com.helger.phosit</groupId>
         <artifactId>phosit-validator-xvrl</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.helger.phosit</groupId>
+        <artifactId>phosit-validator-testdata</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.helger.phosit</groupId>
+        <artifactId>phosit-validator-scenario</artifactId>
         <version>${project.version}</version>
       </dependency>
     </dependencies>
