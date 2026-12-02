@@ -93,23 +93,6 @@ A Schematron rule set may name the compiler `schxslt` (default), `schxslt2` or `
 
 ## Differences to the KoSIT validator
 
-Decisions and CVR reports were compared on 1419 cases: 1362 match after normalising timestamps, engine identity,
-Saxon version and stack traces. The other 57 are:
+See [docs/differences.md](docs/differences.md).
 
-* `sch:include` pointing outside the repository now fails in the default resolving mode `STRICT_RELATIVE`
-  (27 cases). The KoSIT validator accepts it.
-* Invalid configuration files are reported with a different exception or message (30 cases).
-
-Jar repositories, the resolving modes `STRICT_LOCAL` and `ALLOW_REMOTE` and engines over several configurations
-were not part of that comparison.
-
-Not carried over: the configuration builder API, precompiled artifacts handed in by the caller, custom resolving
-strategies and Schematron compilers, a caller supplied Saxon `Processor`, the `ValidationEngine` interface and
-temporary files for large inputs.
-
-Known issues, both also present in the KoSIT validator:
-
-* A Schematron file included with `sch:include` may use external entities, which are resolved. Only use rule sets
-  from trusted sources.
-* A run applying several scenarios writes the same `xml:id` several times, so that report does not pass strict XML
-  Schema validation.
+**Only use rule sets (XML Schema, Schematron, XSLT) from trusted sources.** Do not validate against uploaded rule sets.
