@@ -1,0 +1,110 @@
+/*
+ * Copyright (C) 2026 Philip Helger (www.helger.com)
+ * philip[at]helger[dot]com
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *         http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+package com.helger.phosit.validator.core.repo;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.net.URI;
+import java.net.URISyntaxException;
+import java.net.URL;
+
+import javax.xml.transform.Source;
+import javax.xml.transform.TransformerException;
+import javax.xml.transform.URIResolver;
+
+import org.junit.jupiter.api.Test;
+
+import com.helger.phosit.validator.testdata.TestData;
+import com.helger.phosit.validator.testdata.TestResources;
+
+/**
+ * Tests the URI resolver that should resolve relatively.
+ *
+ * @author Andreas Penski
+ */
+public class RelativeUriResolverTest
+{
+
+  private static final URI BASE;
+
+  static
+  {
+    try
+    {
+      BASE = RelativeUriResolver.class.getResource ("/examples/simple/").toURI ();
+    }
+    catch (final URISyntaxException e)
+    {
+      throw new IllegalStateException (e);
+    }
+  }
+
+  private URIResolver resolver = new RelativeUriResolver (BASE, true);
+
+  @Test
+  public void testSuccess () throws TransformerException
+  {
+    final Source resource = this.resolver.resolve ("scenarios.xml", BASE.toASCIIString ());
+    assertThat (resource).isNotNull ();
+  }
+
+  @Test
+  public void testNotExisting ()
+  {
+    assertThrows (TransformerException.class, () -> this.resolver.resolve ("ubl-0001", BASE.toASCIIString ()));
+  }
+
+  @Test
+  public void testOutOfPath ()
+  {
+    assertThrows (TransformerException.class,
+                  () -> this.resolver.resolve ("../results/report.xml", BASE.toASCIIString ()));
+  }
+
+  @Test
+  public void testArchiveBaseIsNotResolvedByDefault () throws TransformerException
+  {
+    final URI jarBase = TestResources.getJarRepository ();
+
+    // reaching into an archive is opt in, and without it the reference stays relative and therefore
+    // outside
+    assertThat (new RelativeUriResolver (jarBase, true).resolve ("simple.xsd", jarBase.toASCIIString ())).isNotNull ();
+    assertThrows (TransformerException.class,
+                  () -> new RelativeUriResolver (jarBase).resolve ("simple.xsd", jarBase.toASCIIString ()));
+  }
+
+  @Test
+  public void testClasspathLocal () throws URISyntaxException, TransformerException
+  {
+    this.resolver = new RelativeUriResolver (RelativeUriResolver.class.getClassLoader ()
+                                                                      .getResource ("loading")
+                                                                      .toURI (), true);
+    final URL moz = RelativeUriResolverTest.class.getClassLoader ().getResource ("loading/main.xsd");
+    final Source resolved = this.resolver.resolve ("./resources/reference.xsd", moz.toURI ().toASCIIString ());
+    assertThat (resolved).isNotNull ();
+  }
+
+  @Test
+  public void testClasspathJAR () throws TransformerException
+  {
+    this.resolver = new RelativeUriResolver (TestData.inArchive ("packaged"), true);
+    final URI moz = TestData.inArchive ("packaged/main.xsd");
+    final Source resolved = this.resolver.resolve ("./resources/reference.xsd", moz.toASCIIString ());
+    assertThat (resolved).isNotNull ();
+  }
+}

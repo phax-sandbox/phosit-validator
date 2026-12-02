@@ -69,6 +69,7 @@
     <module>phosit-validator-xvrl</module>
     <module>phosit-validator-testdata</module>
     <module>phosit-validator-scenario</module>
+    <module>phosit-validator-core</module>
   </modules>
 
   <dependencyManagement>
@@ -79,6 +80,11 @@
         <version>6.1.0</version>
         <type>pom</type>
         <scope>import</scope>
+      </dependency>
+      <dependency>
+        <groupId>org.assertj</groupId>
+        <artifactId>assertj-core</artifactId>
+        <version>3.27.7</version>
       </dependency>
       <dependency>
         <groupId>com.helger.commons</groupId>
@@ -138,6 +144,11 @@
       <dependency>
         <groupId>com.helger.phosit</groupId>
         <artifactId>phosit-validator-scenario</artifactId>
+        <version>${project.version}</version>
+      </dependency>
+      <dependency>
+        <groupId>com.helger.phosit</groupId>
+        <artifactId>phosit-validator-core</artifactId>
         <version>${project.version}</version>
       </dependency>
     </dependencies>
