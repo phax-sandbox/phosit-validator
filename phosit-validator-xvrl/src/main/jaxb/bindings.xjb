@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bindings version="3.0"
+          xmlns="https://jakarta.ee/xml/ns/jaxb"
+          xmlns:xjc="http://java.sun.com/xml/ns/jaxb/xjc"
+          xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <globalBindings typesafeEnumMemberName="generateError">
+    <xjc:javaType name="com.helger.datetime.xml.XMLOffsetDateTime" xmlType="xsd:dateTime" adapter="com.helger.jaxb.adapter.AdapterXMLOffsetDateTime" />
+  </globalBindings>
+  <bindings schemaLocation="../resources/schemas/xvrl-1.0.xsd">
+    <schemaBindings>
+      <package name="com.helger.phosit.validator.xvrl.jaxb" />
+    </schemaBindings>
+    <bindings node="//xsd:simpleType[@name='XvrlSeverityType']">
+      <typesafeEnumClass />
+    </bindings>
+  </bindings>
+</bindings>
